@@ -506,14 +506,20 @@ extension WAD {
                 do {
                     attributes["POSITION"] = contents.accessors.count
                     
+                    let max: [Double] = [.init(meshSlice.xArray.max() ?? 0),
+                                         .init(meshSlice.yArray.max() ?? 0),
+                                         .init(meshSlice.zArray.max() ?? 0)]
+                    let min: [Double] = [.init(meshSlice.xArray.min() ?? 0),
+                                         .init(meshSlice.yArray.min() ?? 0),
+                                         .init(meshSlice.zArray.min() ?? 0)]
                     contents.accessors.append(.init(
                         bufferView: contents.bufferViews.count,
                         byteOffset: 0,
                         componentType: .float,
                         count: meshSlice.numVertices /*/ 3*/,
                         type: .vec3,
-                        max: [meshSlice.xArray.max() ?? 0, meshSlice.yArray.max() ?? 0, meshSlice.zArray.max() ?? 0],
-                        min: [meshSlice.xArray.min() ?? 0, meshSlice.yArray.min() ?? 0, meshSlice.zArray.min() ?? 0]
+                        max: max,
+                        min: min
                     ))
                     
                     contents.bufferViews.append(.init(
@@ -722,17 +728,17 @@ extension WAD {
                 contents.binaryData.append(data)
                 
                 let accessorIndex = contents.accessors.count
-                let maxRange: [Float]? = {
+                let maxRange: [Double]? = {
                     guard let max else {
                         return nil
                     }
-                    return [max]
+                    return [.init(max)]
                 }()
-                let minRange: [Float]? = {
+                let minRange: [Double]? = {
                     guard let min else {
                         return nil
                     }
-                    return [min]
+                    return [.init(min)]
                 }()
                 contents.accessors.append(
                     .init(

@@ -192,7 +192,7 @@ class NavigationOutline: NSViewController {
         outlineView.addTableColumn(column)
         //outlineView.verticalMotionCanBeginDrag = false
         
-        //outlineView.frame = view.bounds
+        outlineView.frame = view.bounds
         outlineView.style = .sourceList
         outlineView.rowSizeStyle = .custom
         outlineView.headerView = nil
@@ -204,7 +204,7 @@ class NavigationOutline: NSViewController {
         scrollView.autoresizesSubviews = true
         scrollView.autoresizingMask = [.width, .height]
         
-        //scrollView.frame = view.bounds
+        scrollView.frame = view.bounds
         scrollView.automaticallyAdjustsContentInsets = true
         scrollView.autoresizingMask = [.width, .height]
         scrollView.scrollerStyle = .overlay
